@@ -1,0 +1,36 @@
+# Cargo build artifacts
+/debug/
+/target/
+**/*.rs.bk
+*.pdb
+rustc-ice-*.txt
+
+# OS and editor noise
+.DS_Store
+._*
+.AppleDouble/
+.LSOverride
+__MACOSX/
+Thumbs.db
+Desktop.ini
+*.log
+*.swp
+*.swo
+*~
+
+# Local runtime & secrets
+/logs/
+/data/
+/cache/
+.cache/
+/tmp/
+/nuono.toml
+/config.toml
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Local installation metadata
+/.nuono-pin
