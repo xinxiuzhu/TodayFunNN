@@ -2306,8 +2306,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-ai"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -2325,8 +2325,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-app"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2357,8 +2357,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-canvas"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "cosmic-text",
  "fast_image_resize",
@@ -2371,8 +2371,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-domain"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "chrono",
  "serde",
@@ -2382,8 +2382,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-error"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "anyhow",
  "regex",
@@ -2395,8 +2395,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-host-ext"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "nuono-app",
  "nuono-domain",
@@ -2405,8 +2405,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-memory"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "chrono",
  "hex",
@@ -2420,8 +2420,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-plugin"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2453,8 +2453,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-plugin-macros"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2463,8 +2463,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-plugin-test"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2477,8 +2477,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-rag"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "hex",
  "nuono-ai",
@@ -2490,8 +2490,8 @@ dependencies = [
 
 [[package]]
 name = "nuono-storage"
-version = "0.0.28"
-source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#1324f9a01b242b08182f631f3ef2547ce7ab04ca"
+version = "0.0.29"
+source = "git+https://github.com/xinxiuzhu/nuono.git?branch=main#b6b25040c0d33b3aad1a3a1db15d554d16e4d8e3"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -4129,7 +4129,7 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "todayfunnn"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
