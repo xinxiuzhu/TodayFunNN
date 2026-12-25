@@ -12,7 +12,7 @@ publish = false
 
 [package.metadata.nuono]
 kind = "plugin"
-id = "TodayFunNN"
+id = "todayfunnn"
 name = "TodayFunNN"
 description = "今日系列功能合集（今日群聊日报、鹿打卡、今日吃什么）"
 
