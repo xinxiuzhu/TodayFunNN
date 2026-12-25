@@ -81,7 +81,9 @@ pub fn build_transcript(snapshot: &DaySnapshot) -> String {
 
     for msg in snapshot.messages.iter().rev() {
         let time = format_beijing_hhmm(msg.created_at_ms);
-        let line = format!("[{time}] {}: {}", msg.sender_name, msg.text_content);
+        let sender = clean_text(&msg.sender_name);
+        let content = clean_text(&msg.text_content);
+        let line = format!("[{time}] {sender}: {content}");
         let line_chars = line.chars().count() + 1;
         if total_chars + line_chars > MAX_TRANSCRIPT_CHARS && !lines.is_empty() {
             break;
@@ -103,8 +105,9 @@ pub async fn summarize_group_day(
     snapshot: &DaySnapshot,
 ) -> NuonoResult<DailySummary> {
     let transcript = build_transcript(snapshot);
+    let clean_group_name = clean_text(group_name);
     let user_prompt = format!(
-        "群名称：{group_name}\n\
+        "群名称：{clean_group_name}\n\
          统计日期：{}\n\
          今日概况：总消息 {} 条，文本消息 {} 条，媒体消息 {} 条，活跃成员 {} 人。\n\n\
          以下为今日群聊发言记录：\n{transcript}",
@@ -135,7 +138,8 @@ pub async fn summarize_group_day(
 pub fn parse_summary_json(raw: &str) -> NuonoResult<DailySummary> {
     let json_slice = extract_json_object(raw)
         .ok_or_else(|| NuonoError::Internal("大模型未返回可解析的日报 JSON 结构".into()))?;
-    let parsed: RawSummary = nuono_plugin::serde_json::from_str(json_slice)
+    let sanitized = sanitize_json_string_controls(json_slice);
+    let parsed: RawSummary = nuono_plugin::serde_json::from_str(&sanitized)
         .map_err(|err| NuonoError::Internal(format!("解析群聊日报 JSON 失败: {err}")))?;
 
     let headline = clean_text(&parsed.headline);
@@ -199,8 +203,64 @@ fn extract_json_object(raw: &str) -> Option<&str> {
     (end >= start).then_some(&trimmed[start..=end])
 }
 
+/// 修复模型输出中 JSON 字符串字面量内未转义的控制字符。
+///
+/// 部分模型在返回单行压缩结果或摘录原话时，会在引号内部直接输出真实换行、制表符
+/// 或不可见控制字符，导致严格解析失败；这里按引号状态将其转义或剔除。
+fn sanitize_json_string_controls(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    let mut in_string = false;
+    let mut escaped = false;
+
+    for ch in input.chars() {
+        if !in_string {
+            if ch == '"' {
+                in_string = true;
+            }
+            out.push(ch);
+            continue;
+        }
+
+        if escaped {
+            escaped = false;
+            match ch {
+                '\n' => out.push('n'),
+                '\r' => out.push('r'),
+                '\t' => out.push('t'),
+                c if c <= '\u{001F}' => {
+                    out.pop();
+                }
+                other => out.push(other),
+            }
+            continue;
+        }
+
+        match ch {
+            '\\' => {
+                escaped = true;
+                out.push(ch);
+            }
+            '"' => {
+                in_string = false;
+                out.push(ch);
+            }
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if c <= '\u{001F}' => {}
+            other => out.push(other),
+        }
+    }
+
+    out
+}
+
 fn clean_text(input: &str) -> String {
-    input.split_whitespace().collect::<Vec<_>>().join(" ")
+    let filtered: String = input
+        .chars()
+        .map(|ch| if ch.is_control() { ' ' } else { ch })
+        .collect();
+    filtered.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 fn strip_quote_brackets(input: &str) -> String {

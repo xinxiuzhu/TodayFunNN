@@ -538,6 +538,16 @@ fn group_daily_summary_parser_and_push_time_work() {
     assert_eq!(parsed.topics[0].quote, "原话摘录");
     assert_eq!(parsed.topics[0].quote_author, "小王");
     assert_eq!(parsed.highlights, vec!["要点一", "要点二"]);
+
+    // 模型在字符串内输出未转义的换行、制表符、不可见控制字符以及反斜杠后紧跟换行时应能容错解析
+    let raw_with_controls = "{\"headline\":\"今日\t热议\x07话题\",\"topics\":[{\"title\":\"话题一\",\"summary\":\"第一行\n第二行\r\n第三行\",\"quote\":\"「含控制符\x1b和\\\n换行的原话」\",\"quote_author\":\"小\x08王\"}],\"highlights\":[\"要点\t一\",\"要点\u{0000}二\"]}";
+    let repaired = parse_summary_json(raw_with_controls).unwrap();
+    assert_eq!(repaired.headline, "今日 热议话题");
+    assert_eq!(repaired.topics.len(), 1);
+    assert_eq!(repaired.topics[0].summary, "第一行 第二行 第三行");
+    assert_eq!(repaired.topics[0].quote, "含控制符和 换行的原话");
+    assert_eq!(repaired.topics[0].quote_author, "小王");
+    assert_eq!(repaired.highlights, vec!["要点 一", "要点二"]);
 }
 
 #[test]

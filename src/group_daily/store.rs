@@ -108,7 +108,11 @@ pub fn format_beijing_hhmm(ts_ms: i64) -> String {
 }
 
 fn sanitize_stored_text(raw: &str) -> String {
-    let collapsed = raw.split_whitespace().collect::<Vec<_>>().join(" ");
+    let filtered: String = raw
+        .chars()
+        .map(|ch| if ch.is_control() { ' ' } else { ch })
+        .collect();
+    let collapsed = filtered.split_whitespace().collect::<Vec<_>>().join(" ");
     let mut result = String::new();
     for (idx, ch) in collapsed.chars().enumerate() {
         if idx >= MAX_STORED_TEXT_CHARS {
